@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cara Pakai — OneClick CSV</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+    }
+
+    .btn-home {
+        display: inline-block;
+        background: #4a4aff;
+        color: #fff;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-bottom: 25px;
+        transition: 0.2s;
+    }
+
+    .btn-home:hover {
+        background: #3030ff;
+    }
+
+    .btn-action {
+        display: inline-block;
+        background: #ff6b00;
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 10px;
+        transition: 0.2s;
+    }
+
+    .btn-action:hover {
+        background: #e85f00;
+    }
+
+    .step {
+        margin-bottom: 25px;
+        padding: 15px;
+        border-left: 5px solid #4a4aff;
+        background: #fafafa;
+        border-radius: 10px;
+    }
+
+    .step h2 {
+        margin-top: 0;
+        color: #4a4aff;
+    }
+
+    img {
+        width: 100%;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- BUTTON HOME -->
+    <a href="index.html" class="btn-home">⬅ Kembali ke Home</a>
+
+    <h1>Cara Menggunakan OneClick CSV</h1>
+
+    <!-- STEP 1 -->
+    <div class="step">
+        <h2>1. INPUT Data CSV</h2>
+        <p>Input Data CSV yang sudah kamu download sebelumnya atau buka halaman untuk memisahkan file CSV terlebih dahulu.</p>
+
+        <a href="pisahdata.html" target="_blank" class="btn-action">🔗 Pisah Data CSV</a>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+        <h2>2. (JIKA KAMU PAKAI HALAMAN PEMISAH DATA) Copy Output 1 (Data User)</h2>
+        <p>Copy hasil <b>Output 1</b> dari halaman pisah data, lalu paste ke halaman utama pada bagian:</p>
+        <b>1️⃣ Input Data User</b>
+
+        <p>Lihat contoh seperti gambar berikut:</p>
+        <img src="cara1.jpg" alt="Cara 1">
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+        <h2>3. (JIKA KAMU PAKAI HALAMAN PEMISAH DATA) Copy Output 2 (Nomor WA)</h2>
+        <p>Copy hasil <b>Output 2</b> nomor WA saja, lalu paste ke halaman utama pada bagian:</p>
+        <b>3️⃣ Nomor WA</b>
+
+        <p>Contoh seperti gambar berikut:</p>
+        <img src="cara2.jpg" alt="Cara 2">
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step">
+        <h2>4. Pastekan Teks Follow Up</h2>
+        <p>Gunakan teks follow up seperti biasa dan pastikan ID-nya akan muncul otomatis dalam format:</p>
+
+        <code>
+🆔 ID / Username: *{{username}}*  
+🔐 Password: *{{pass}}*
+        </code>
+
+        <p><b>Note:</b> Jika password semua user sama dan tidak berbeda-beda, kamu boleh memasukkan password tetap seperti: <b>qwe123</b> atau <b>asd123</b>.</p>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step">
+        <h2>5. Klik Generate Preview</h2>
+        <p>Setelah semua data dipaste, klik tombol <b>Generate Preview</b> untuk melihat hasil pesan per nomor.</p>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step">
+        <h2>6. Klik Tombol “Buat Link HP”</h2>
+        <p>Sistem akan membuat link khusus untuk dikirim lewat HP.</p>
+    </div>
+
+    <!-- STEP 7 -->
+    <div class="step">
+        <h2>7. Scroll & Copy Link Kirim HP</h2>
+        <p>Halaman akan otomatis scroll ke bagian link kirim HP.</p>
+        <p>Klik tombol <b>Copy</b> lalu langsung kirim link tersebut ke HP kamu.</p>
+    </div>
+
+    <!-- BUTTON HOME BOTTOM -->
+    <a href="index.html" class="btn-home">⬅ Kembali ke Home</a>
+
+</div>
+</body>
+</html>

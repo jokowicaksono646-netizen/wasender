@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WA Sender Pro — Kirim</title>
+
+<style>
+:root{
+  --primary:#2563eb;
+  --primary-soft:#dbeafe;
+  --primary-dark:#1d4ed8;
+  --bg:#e5e7eb;
+  --card:#ffffff;
+  --text-main:#0f172a;
+  --text-muted:#6b7280;
+  --border:#e5e7eb;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  background:var(--bg);
+  padding:12px 10px 18px;
+}
+.topbar{
+  background:var(--card);
+  border-radius:18px;
+  padding:10px 14px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  box-shadow:0 4px 12px rgba(15,23,42,0.10);
+}
+.topbar-title{
+  font-size:16px;font-weight:650;color:var(--text-main);
+}
+.topbar-sub{
+  font-size:11px;color:var(--text-muted);
+}
+.topbar-badge{
+  background:var(--primary-soft);
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+}
+.msg-card{
+  background:var(--card);
+  border-radius:16px;
+  border:1px solid var(--border);
+  padding:12px;
+  margin-bottom:10px;
+  transition:.2s;
+}
+.msg-card.minimized .msg-body,
+.msg-card.minimized .msg-actions{
+  display:none;
+}
+.msg-top{
+  display:flex;justify-content:space-between;align-items:center;
+}
+.wa-number{
+  font-size:14px;font-weight:600;color:var(--text-main);
+}
+.username{
+  font-size:11px;color:var(--text-muted);
+}
+.msg-body{
+  margin-top:6px;
+  background:#f9fafb;border-radius:10px;border:1px solid var(--border);
+  padding:8px;font-size:12px;white-space:pre-wrap;
+}
+.msg-actions{
+  margin-top:10px;display:flex;gap:8px;justify-content:flex-end;
+}
+.btn{
+  padding:7px 12px;
+  border-radius:8px;
+  border:none;
+  font-size:11px;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn-primary{background:var(--primary);color:white;}
+.btn-secondary{background:#e5e7eb;color:black;}
+.btn-ghost{background:transparent;color:var(--text-muted);}
+.empty-state{text-align:center;margin-top:30px;color:var(--text-muted);}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <div class="topbar-title">📲 WA Sender Pro</div>
+    <div class="topbar-sub">Copy username atau pesan</div>
+  </div>
+  <div id="badgeCount" class="topbar-badge">0 pesan</div>
+</header>
+
+<div id="list"></div>
+<div id="empty" class="empty-state" style="display:none;">Tidak ada data.</div>
+
+<script>
+const raw = new URLSearchParams(location.search).get("data");
+let data = [];
+
+try{
+  if(raw){ data = JSON.parse(decodeURIComponent(raw)); }
+}catch(e){ console.error(e); }
+
+const list = document.getElementById("list");
+const empty = document.getElementById("empty");
+const badge = document.getElementById("badgeCount");
+
+if(!data.length){
+  empty.style.display = "block";
+  badge.textContent = "0 pesan";
+} else {
+  badge.textContent = data.length + " pesan";
+}
+
+// =====================================================
+//         RENDER CARD
+// =====================================================
+data.forEach(item => {
+
+  const card = document.createElement("div");
+  card.className = "msg-card";
+
+  const safeMsg = (item.message || "").replace(/</g, "&lt;");
+
+  card.innerHTML = `
+    <div class="msg-top">
+      <div>
+        <div class="wa-number">${item.wa}</div>
+        <div class="username">@${item.username}</div>
+      </div>
+      <button class="btn btn-ghost toggle-btn">Minimize</button>
+    </div>
+
+    <pre class="msg-body">${safeMsg}</pre>
+
+   <div class="msg-actions">
+  <button class="btn btn-secondary copy-user">Copy Username</button>
+  <button class="btn btn-secondary copy-wa">Copy No WA</button>
+  <button class="btn btn-primary copy-msg">Copy Pesan</button>
+</div>
+
+  `;
+
+  const copyUser = card.querySelector(".copy-user");
+  const copyMsg  = card.querySelector(".copy-msg");
+  const toggleBtn = card.querySelector(".toggle-btn");
+  const copyWa = card.querySelector(".copy-wa");
+
+
+  // =============================
+  // COPY USERNAME → Tidak minimize
+  // =============================
+  copyUser.onclick = () => {
+    navigator.clipboard.writeText(item.username);
+    copyUser.textContent = "✓ Username";
+    setTimeout(()=> copyUser.textContent = "Copy Username", 1000);
+  };
+    // =============================
+  // COPY NO WA → Tidak minimize
+  // ===============================
+  copyWa.onclick = () => {
+  navigator.clipboard.writeText(item.wa);
+  copyWa.textContent = "✓ No WA";
+  setTimeout(()=> copyWa.textContent = "Copy No WA", 1000);
+};
+
+
+  // =============================
+  // COPY PESAN → AUTO MINIMIZE
+  // =============================
+  copyMsg.onclick = () => {
+    navigator.clipboard.writeText(item.message);
+    copyMsg.textContent = "✓ Pesan";
+    setTimeout(()=> copyMsg.textContent = "Copy Pesan", 1000);
+
+    // AUTO MINIMIZE setelah copy pesan
+    card.classList.add("minimized");
+    toggleBtn.textContent = "Show";
+  };
+
+  // =============================
+  // BUTTON MINIMIZE / SHOW
+  // =============================
+  toggleBtn.onclick = () => {
+    const isMin = card.classList.toggle("minimized");
+    toggleBtn.textContent = isMin ? "Show" : "Minimize";
+  };
+
+  list.appendChild(card);
+});
+</script>
+
+</body>
+</html>

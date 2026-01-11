@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CSV WA Formatter — Pro</title>
+
+<style>
+    :root{
+        --bg:#eef1f5;
+        --card:#ffffff;
+        --primary:#2563eb;
+        --primary-dark:#1e4ccb;
+        --text:#1f2937;
+        --muted:#6b7280;
+        --radius:14px;
+        --shadow:0 6px 18px rgba(0,0,0,0.07);
+    }
+
+    body{
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: var(--bg);
+        margin:0;
+        padding:40px 15px;
+        display:flex;
+        justify-content:center;
+    }
+
+    .container{
+        width:100%;
+        max-width:900px;
+    }
+
+    .header{
+        text-align:center;
+        margin-bottom:30px;
+    }
+    .header h1{
+        font-size:30px;
+        font-weight:700;
+        margin:0;
+        color:var(--text);
+    }
+    .header p{
+        color:var(--muted);
+        margin-top:6px;
+    }
+
+    .card{
+        background:var(--card);
+        padding:28px;
+        border-radius:var(--radius);
+        box-shadow:var(--shadow);
+        margin-bottom:25px;
+    }
+
+    /* TITLE + BUTTON "COPY" rata kanan */
+    .title-bar{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:14px;
+    }
+
+    .title-bar h2{
+        margin:0;
+        font-size:20px;
+        color:var(--text);
+    }
+
+    button{
+        background:var(--primary);
+        color:white;
+        border:none;
+        padding:10px 20px;
+        border-radius:var(--radius);
+        cursor:pointer;
+        font-size:15px;
+        font-weight:600;
+        transition:.2s;
+    }
+    button:hover{
+        background:var(--primary-dark);
+    }
+
+    input[type="file"]{
+        padding:12px;
+        border-radius:var(--radius);
+        background:#f9fafb;
+        border:1px solid #d1d5db;
+        width:100%;
+        font-size:15px;
+    }
+
+    textarea{
+        width:100%;
+        height:200px;
+        padding:14px;
+        border-radius:var(--radius);
+        border:1px solid #d1d5db;
+        font-size:15px;
+        box-sizing:border-box;
+        resize:none;
+        background:#fdfdfd;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="header">
+        <h1>CSV WhatsApp Formatter — Profesional</h1>
+        <p>Upload file CSV kamu, dan hasil akan tampil secara rapi & simetris.</p>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="card">
+        <div class="title-bar">
+            <h2>Upload File CSV</h2>
+        </div>
+        <input type="file" id="csvInput" accept=".csv" />
+    </div>
+
+    <!-- OUTPUT 1 -->
+    <div class="card">
+        <div class="title-bar">
+            <h2>Output 1 — username,nowa</h2>
+            <button onclick="copyText('output1')">Copy</button>
+        </div>
+        <textarea id="output1" readonly></textarea>
+    </div>
+
+    <!-- OUTPUT 2 -->
+    <div class="card">
+        <div class="title-bar">
+            <h2>Output 2 — nowa saja</h2>
+            <button onclick="copyText('output2')">Copy</button>
+        </div>
+        <textarea id="output2" readonly></textarea>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("csvInput").addEventListener("change", function(e){
+    const file = e.target.files[0];
+    if(!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(event){
+        const text = event.target.result;
+        const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
+
+        let out1 = [];
+        let out2 = [];
+
+        lines.forEach(row => {
+            row = row.replace(/\(.*?\)/g, "").trim(); // hapus (xxx)
+            row = row.replace(/"/g, "");             // hapus tanda kutip
+            row = row.trim();
+
+            const parts = row.split(",");
+            const username = parts[0]?.trim();
+            const nowa = parts[1]?.trim();
+
+            if(username && nowa){
+                out1.push(username + "," + nowa);
+                out2.push(nowa);
+            }
+        });
+
+        document.getElementById("output1").value = out1.join("\n");
+        document.getElementById("output2").value = out2.join("\n");
+    };
+
+    reader.readAsText(file);
+});
+
+function copyText(id){
+    const area = document.getElementById(id);
+    area.select();
+    navigator.clipboard.writeText(area.value);
+    alert("Berhasil disalin!");
+}
+</script>
+
+</body>
+</html>

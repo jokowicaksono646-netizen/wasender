@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WA Sender Pro — Generator</title>
+
+<style>
+:root{
+  --bg-page:#f3f4f6;
+  --primary:#2563eb;
+  --primary-soft:#dbeafe;
+  --primary-dark:#1d4ed8;
+  --text-main:#0f172a;
+  --text-muted:#6b7280;
+  --border:#e5e7eb;
+  --card-bg:#ffffff;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  background:var(--bg-page);
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:24px 12px;
+}
+.app-shell{width:100%;max-width:980px;}
+.app-header{
+  background:linear-gradient(135deg,#1d4ed8,#2563eb);
+  border-radius:20px;
+  padding:18px 22px;
+  color:#eff6ff;
+  margin-bottom:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 10px 25px rgba(15,23,42,0.25);
+}
+.app-header-title{
+  font-size:20px;
+  font-weight:650;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.app-header-title span.logo{
+  width:32px;height:32px;border-radius:999px;
+  background:rgba(15,23,42,0.22);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+}
+.app-header-sub{font-size:13px;color:#e5edff;}
+.app-header-badge{
+  font-size:11px;padding:6px 10px;border-radius:999px;
+  background:rgba(15,23,42,0.20);
+  border:1px solid rgba(191,219,254,0.4);
+}
+.card{
+  background:var(--card-bg);
+  border-radius:18px;
+  border:1px solid var(--border);
+  box-shadow:0 4px 12px rgba(15,23,42,0.08);
+  padding:22px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+.section-title{
+  font-size:14px;font-weight:600;color:var(--text-main);
+  display:flex;align-items:center;gap:8px;
+}
+.section-title span.icon{
+  width:22px;height:22px;border-radius:999px;
+  background:var(--primary-soft);color:var(--primary);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;
+}
+textarea{
+  width:100%;border-radius:12px;border:1px solid var(--border);
+  padding:12px 14px;font-size:14px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;
+  resize:vertical;min-height:110px;
+  background:#f9fafb;outline:none;
+}
+.row{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{
+  border:none;border-radius:999px;padding:9px 16px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-secondary{background:#e5e7eb;color:#111827;}
+.badge-count{
+  font-size:12px;padding:4px 10px;
+  background:var(--primary-soft);color:var(--primary-dark);
+  border-radius:999px;border:1px solid #bfdbfe;
+}
+.result-card{
+  margin-top:10px;background:#f9fafb;border-radius:12px;
+  border:1px solid var(--border);padding:10px 12px;
+}
+.result-wa{font-weight:600;color:var(--text-main);}
+.result-msg{
+  margin-top:6px;
+  background:#ffffff;border-radius:10px;border:1px solid #e5e7eb;
+  padding:8px 10px;white-space:pre-wrap;font-size:12px;color:#111827;
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+<header class="app-header">
+  <div>
+    <div class="app-header-title">
+      <span class="logo">💬</span>
+      <span>WA Sender Pro</span>
+    </div>
+    <div class="app-header-sub">Generate pesan & buat batch link untuk HP</div>
+  </div>
+  <div class="app-header-badge">Multi-Device Sender</div>
+</header>
+
+<main class="card">
+
+<section>
+  <div class="section-title"><span class="icon">1</span> Input Data User</div>
+  <label>Data User</label>
+  <textarea id="userData" placeholder="username,wa,pass"></textarea>
+</section>
+
+<section>
+  <div class="section-title"><span class="icon">2</span> Template Pesan</div>
+  <label>Template</label>
+  <textarea id="template" placeholder="Halo {{username}}, password kamu: {{pass}}"></textarea>
+</section>
+
+<section>
+  <div class="section-title"><span class="icon">3</span> Nomor WA</div>
+  <label>Nomor atau 4 digit</label>
+  <textarea id="waSearch"></textarea>
+
+  <div class="row">
+    <button class="btn btn-secondary" id="findUser">⚙️ Generate Preview</button>
+    <button class="btn btn-primary" id="openSendPage">🔗 Buat Link HP</button>
+  </div>
+</section>
+
+<section>
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <div class="section-title"><span class="icon">✓</span> Preview</div>
+    <span class="badge-count" id="countBadge">0 pesan</span>
+  </div>
+
+  <div id="results"></div>
+</section>
+
+<section>
+  <div class="section-title"><span class="icon">4</span> Link Kirim untuk HP</div>
+  <div id="linksContainer" class="links-box" style="display:none;"></div>
+</section>
+
+</main>
+</div>
+
+<script>
+let finalData = [];
+
+const SHEET_URL =
+  "https://script.google.com/macros/s/AKfycbwtzGLqP4ZYJRN0iCJasLLAxgnWlHXv-tZoMRTmt9NWqLOLkTyhaskv7b4hVREaOszGbg/exec";
+
+function replaceTemplate(text, name, pass){
+  return text
+    .replace(/\{\{\s*username\s*\}\}/gi, name)
+    .replace(/\{\{\s*pass\s*\}\}/gi, pass || '');
+}
+
+function updateCountBadge(){
+  document.getElementById('countBadge').textContent =
+    finalData.length + " pesan";
+}
+
+document.getElementById("findUser").onclick = async () => {
+  const rawUsers = document.getElementById("userData").value.trim();
+  const tpl = document.getElementById("template").value.trim();
+  const searchRaw = document.getElementById("waSearch").value;
+
+  const resultsDiv = document.getElementById("results");
+  resultsDiv.innerHTML = "";
+
+  const searchList = searchRaw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  if(!rawUsers || !tpl || searchList.length === 0){
+    alert("Input belum lengkap.");
+    return;
+  }
+
+  // 1️⃣ Format data user
+  const users = rawUsers
+    .split(/\n+/).map(line => line.trim())
+    .map(line => {
+      const [username, wa, pass] = line.split(",").map(x=>x.trim());
+      return { username, wa, pass };
+    });
+
+  // 2️⃣ KIRIM DATA KE GOOGLE SHEET
+  try {
+    const res = await fetch(SHEET_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ users })
+    });
+
+    const text = await res.text();
+    console.log("RESPON SERVER:", text);
+  } catch (err) {
+    console.error("Gagal kirim data user:", err);
+  }
+
+  // 3️⃣ Lanjut generate preview
+  finalData = [];
+
+  for(const item of searchList){
+    const key = item.replace(/\D/g,"");
+    const found = users.find(u =>
+      u.wa.replace(/\D/g,"").endsWith(key)
+    );
+
+    if(found){
+      const msg = replaceTemplate(tpl, found.username, found.pass);
+      finalData.push({
+        wa: found.wa,
+        username: found.username,
+        pass: found.pass,
+        message: msg
+      });
+
+      const card = document.createElement("div");
+      card.className = "result-card";
+      card.innerHTML = `
+        <div class="result-wa">${found.wa} — @${found.username}</div>
+        <div class="result-msg">${msg.replace(/</g,"&lt;")}</div>
+      `;
+      resultsDiv.appendChild(card);
+    }
+  }
+
+  updateCountBadge();
+};
+</script>
+
+</body>
+</html>
